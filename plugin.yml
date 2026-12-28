@@ -1,0 +1,15 @@
+name: CrownedSMP
+version: '1.0.0'
+main: me.crowned.smp.CrownedPlugin
+api-version: '26.2'
+commands:
+  abilitymode:
+    description: Get your Ability Item
+    usage: /abilitymode
+  abilitypower:
+    description: Admin - set a player's power
+    usage: /abilitypower <player> <power>
+    permission: crownedsmp.admin
+permissions:
+  crownedsmp.admin:
+    default: op
