@@ -9,8 +9,14 @@ jobs:
         with:
           distribution: temurin
           java-version: '25'
-      - run: mvn -B package
+      - name: Unzip and build
+        run: |
+          for z in *.zip; do if [ -f "$z" ]; then unzip -o "$z"; fi; done
+          POM=$(find . -name pom.xml | head -n 1)
+          if [ -z "$POM" ]; then echo "pom.xml not found. Files here:"; ls -R; exit 1; fi
+          cd "$(dirname "$POM")"
+          mvn -B package
       - uses: actions/upload-artifact@v4
         with:
           name: CrownedSMP-jar
-          path: target/CrownedSMP.jar
+          path: '**/target/CrownedSMP.jar'
